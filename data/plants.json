@@ -2,7 +2,7 @@
   "plants": [
     {
       "id": "plt-001",
-      "nlame": "Menthe Verte",
+      "name": "Menthe Verte",
       "scientificName": "Mentha spicata",
       "category": "Aromatique",
       "exposition": "Mi-ombre",
