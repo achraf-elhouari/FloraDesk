@@ -10,6 +10,7 @@
       "Courier New", monospace;
     --color-red-600: oklch(57.7% 0.245 27.325);
     --color-gray-100: oklch(96.7% 0.003 264.542);
+    --color-gray-300: oklch(87.2% 0.01 258.338);
     --color-white: #fff;
     --spacing: 0.25rem;
     --text-2xl: 1.5rem;
@@ -205,8 +206,8 @@
   .h-8 {
     height: calc(var(--spacing) * 8);
   }
-  .h-14 {
-    height: calc(var(--spacing) * 14);
+  .h-10 {
+    height: calc(var(--spacing) * 10);
   }
   .w-8 {
     width: calc(var(--spacing) * 8);
@@ -216,9 +217,6 @@
   }
   .flex-col {
     flex-direction: column;
-  }
-  .flex-wrap {
-    flex-wrap: wrap;
   }
   .items-center {
     align-items: center;
@@ -235,12 +233,6 @@
   .gap-3 {
     gap: calc(var(--spacing) * 3);
   }
-  .gap-4 {
-    gap: calc(var(--spacing) * 4);
-  }
-  .rounded-2xl {
-    border-radius: var(--radius-2xl);
-  }
   .rounded-xl {
     border-radius: var(--radius-xl);
   }
@@ -251,14 +243,14 @@
   .border-\[\#8792A1\] {
     border-color: #8792A1;
   }
-  .bg-\[\#064E3B\] {
-    background-color: #064E3B;
+  .bg-\[\#202A38\] {
+    background-color: #202A38;
   }
-  .bg-\[\#047857\] {
-    background-color: #047857;
+  .bg-\[\#252F3E\] {
+    background-color: #252F3E;
   }
-  .bg-gray-100 {
-    background-color: var(--color-gray-100);
+  .bg-gray-300 {
+    background-color: var(--color-gray-300);
   }
   .bg-white {
     background-color: var(--color-white);
@@ -266,8 +258,8 @@
   .p-0 {
     padding: 0px;
   }
-  .p-4 {
-    padding: calc(var(--spacing) * 4);
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
   }
   .p-6 {
     padding: calc(var(--spacing) * 6);
@@ -275,29 +267,19 @@
   .px-4 {
     padding-inline: calc(var(--spacing) * 4);
   }
-  .py-2 {
-    padding-block: calc(var(--spacing) * 2);
-  }
-  .text-center {
-    text-align: center;
+  .pl-4 {
+    padding-left: calc(var(--spacing) * 4);
   }
   .text-2xl {
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
   }
-  .text-3xl {
-    font-size: var(--text-3xl);
-    line-height: var(--tw-leading, var(--text-3xl--line-height));
-  }
   .font-bold {
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
   }
-  .text-\[\#064E3B\] {
-    color: #064E3B;
-  }
-  .text-\[\#475569\] {
-    color: #475569;
+  .text-\[\#202A38\] {
+    color: #202A38;
   }
   .text-red-600 {
     color: var(--color-red-600);
@@ -335,6 +317,9 @@
     }
     .md\:grid-cols-\[3fr_1fr\] {
       grid-template-columns: 3fr 1fr;
+    }
+    .md\:grid-cols-\[3fr_2fr_2fr\] {
+      grid-template-columns: 3fr 2fr 2fr;
     }
     .md\:flex-row {
       flex-direction: row;
