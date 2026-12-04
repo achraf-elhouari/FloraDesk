@@ -15,7 +15,7 @@ const priceInput = document.getElementById('price');
 const imageInput = document.getElementById('image');
 const dialog = document.getElementById('edit-dialog');
 const editForm = document.getElementById('edit-form');
-const cancelButton = document.getElementById('edit-cancel');
+const cancelForm = document.getElementById('edit-cancel');
 let modifyPlant = null;
 
 console.log(plants);
@@ -84,9 +84,34 @@ editForm.addEventListener('submit', (event) => {
     plants.splice(plants.indexOf(modifyPlant), 1, editedPlant);
     resetPlantsGrid();
     editForm.reset();
-    console.log(plants)
+    console.log(plants);
 
     dialog.close();
 })
+
+cancelForm.addEventListener('click', ()=>{
+    editForm.reset();
+    dialog.close();
+})
+
+function reAssignIds(plants){
+    for (const plant of plants) {
+        plant.id = crypto.randomUUID();
+    }
+}
+
+plantList.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    console.log(button);
+    if (!button || button.dataset.action !== 'delete')
+        return;
+    if (!confirm('Voulez vous vraiment supprimer cette plante ?'))
+        return;
+    let index = plants.findIndex(plant => plant.id == button.dataset.id);
+    plants.splice(index, 1);
+    reAssignIds(plants);
+    console.log(plants)
+    resetPlantsGrid();
+});
 
 resetPlantsGrid();
