@@ -75,14 +75,12 @@
                         <option value="quantity-desc">Quantité décroissante</option>
                     </select>
                 </div>
-                <p id="empty-state" class="hidden mt-4">Aucune plante trouvée.</p>
-                <div id="plant-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mt-4"></div>
+                <p id="empty-list" class="hidden mt-4">Aucune plante trouvée.</p>
+                <div id="plant-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mt-4"></div>
             </section>
-
             <section id="add-plant" class="bg-white p-3 rounded-xl mt-6">
                 <h2 class="font-bold text-2xl text-[#202A38]">Ajouter une plante</h2>
                 <p class="text-[#202A38] mb-4">Les champs marqués d’un * sont obligatoires.</p>
-
                 <form id="plant-form" novalidate class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div class="flex flex-col gap-2">
                         <label for="name">Nom *</label>
