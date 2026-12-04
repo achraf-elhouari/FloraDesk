@@ -1,8 +1,7 @@
-import { plants, errorFetch } from "./api.js";
+import { plants, errorFetch, getLocation, getWeather } from "./api.js";
 import { renderPlants } from "./ui.js";
-import { getKpis } from "./data.js";
+import { getKpis, getFilteredPlants } from "./data.js";
 import { formValidator } from "./validator.js";
-import { getFilteredPlants } from "./data.js";
 
 const emptylist = document.getElementById('empty-list');
 const plantList = document.getElementById('plant-list');
@@ -20,13 +19,21 @@ const cancelForm = document.getElementById('edit-cancel');
 const searchInput = document.getElementById('search');
 const categoryFilter = document.getElementById('category-filter');
 const sortSelect = document.getElementById('sort');
+const weatherForm = document.getElementById('weather-form');
+const cityInput = document.getElementById('city-input');
 let modifyPlant = null;
 
 console.log(plants);
-if (errorFetch){
-    emptylist.textContent = errorFetch;
-    emptylist.classList.remove('hidden');
-}
+
+weatherForm.addEventListener('submit', async function (event){
+    event.preventDefault();
+        const coordinates = await getLocation(cityInput.value.trim());
+        const weather = await getWeather(coordinates.latitude, coordinates.longitude);
+        console.log(coordinates);
+        console.log(weather);
+        
+})
+
 
 function resetPlantsGrid(){
     const filteredPlants = getFilteredPlants(plants, searchInput, categoryFilter, sortSelect);
@@ -34,7 +41,7 @@ function resetPlantsGrid(){
     getKpis(plants);
 
     if (filteredPlants.length <= 0){
-        emptylist.textContent = 'Auncune plante trouvee.';
+        emptylist.textContent = 'Auncune plante trouvee.' || errorFetch;
         emptylist.classList.remove('hidden');
     }
     else {
@@ -44,8 +51,8 @@ function resetPlantsGrid(){
 }
 
 searchInput.addEventListener('input', resetPlantsGrid);
-categoryFilter.addEventListener('click', resetPlantsGrid);
-sortSelect.addEventListener('click', resetPlantsGrid);
+categoryFilter.addEventListener('change', resetPlantsGrid);
+sortSelect.addEventListener('change', resetPlantsGrid);
 
 plantform.addEventListener('submit', function (event){
     event.preventDefault();
@@ -91,6 +98,7 @@ editForm.addEventListener('submit', (event) => {
     if (!formValidator('edit'))
         return;
     let editedPlant = {
+        id: modifyPlant.id,
         name:  document.getElementById('edit-name').value.trim(),
         scientificName: document.getElementById('edit-scientific-name').value.trim(),
         category: document.getElementById('edit-category').value,
@@ -112,12 +120,6 @@ cancelForm.addEventListener('click', ()=>{
     dialog.close();
 })
 
-function reAssignIds(plants){
-    for (const plant of plants) {
-        plant.id = crypto.randomUUID();
-    }
-}
-
 plantList.addEventListener('click', (event) => {
     const button = event.target.closest('button');
     console.log(button);
@@ -127,7 +129,6 @@ plantList.addEventListener('click', (event) => {
         return;
     let index = plants.findIndex(plant => plant.id == button.dataset.id);
     plants.splice(index, 1);
-    reAssignIds(plants);
     console.log(plants)
     resetPlantsGrid();
 });
