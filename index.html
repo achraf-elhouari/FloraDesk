@@ -134,7 +134,7 @@
                 </form>
             </section>
         </main>
-        <dialog id="edit-dialog" aria-labelledby="edit-title" class="m-auto w-11/12 md:w-1/2 bg-white p-3 rounded-xl">
+        <dialog id="edit-dialog" aria-labelledby="edit-title" class="m-auto w-11/12 md:w-1/2 bg-white p-3 rounded-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm">
             <h2 id="edit-title" class="font-bold text-2xl text-[#202A38] mb-4">Modifier la plante</h2>
 
             <form id="edit-form" novalidate class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -144,8 +144,9 @@
                     <p id="edit-name-error" aria-live="polite" class="text-red-600"></p>
                 </div>
                 <div class="flex flex-col gap-2">
-                    <label for="edit-scientific-name">Nom scientifique</label>
+                    <label for="edit-scientific-name">Nom scientifique *</label>
                     <input type="text" id="edit-scientific-name" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                    <p id="edit-scientific-name-error" aria-live="polite" class="text-red-600"></p>
                 </div>
                 <div class="flex flex-col gap-2">
                     <label for="edit-category">Catégorie *</label>

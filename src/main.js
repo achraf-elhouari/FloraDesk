@@ -13,6 +13,10 @@ const expositionSelect = document.getElementById('exposition');
 const quantityInput = document.getElementById('quantity');
 const priceInput = document.getElementById('price');
 const imageInput = document.getElementById('image');
+const dialog = document.getElementById('edit-dialog');
+const editForm = document.getElementById('edit-form');
+const cancelButton = document.getElementById('edit-cancel');
+let modifyPlant = null;
 
 console.log(plants);
 if (errorFetch){
@@ -20,10 +24,15 @@ if (errorFetch){
     emptylist.classList.remove('hidden');
 }
 
+function resetPlantsGrid(){
+    renderPlants(plants);
+    getKpis(plants);
+}
+
 plantform.addEventListener('submit', function (event){
     event.preventDefault();
 
-    if (!formValidator())
+    if (!formValidator('add'))
         return;
 
     const newPlant = {
@@ -37,10 +46,47 @@ plantform.addEventListener('submit', function (event){
         image: imageInput.value.trim()
     }
     plants.push(newPlant);
-    renderPlants(plants);
-    getKpis(plants);
+    resetPlantsGrid();
     plantform.reset();
 })
 
-renderPlants(plants);
-getKpis(plants);
+plantList.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    console.log(button);
+    if (!button || button.dataset.action !== 'edit')
+        return;
+    modifyPlant = plants.find(plant => plant.id == button.dataset.id);
+    document.getElementById('edit-name').value = modifyPlant.name;
+    document.getElementById('edit-scientific-name').value = modifyPlant.scientificName;
+    document.getElementById('edit-category').value = modifyPlant.category;
+    document.getElementById('edit-exposition').value = modifyPlant.exposition;
+    document.getElementById('edit-quantity').value = modifyPlant.quantity;
+    document.getElementById('edit-price').value = modifyPlant.price;
+    document.getElementById('edit-image').value = modifyPlant.image;
+
+    dialog.showModal();
+})
+
+editForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (!formValidator('edit'))
+        return;
+    let editedPlant = {
+        name:  document.getElementById('edit-name').value.trim(),
+        scientificName: document.getElementById('edit-scientific-name').value.trim(),
+        category: document.getElementById('edit-category').value,
+        exposition: document.getElementById('edit-exposition').value,
+        quantity: Number(document.getElementById('edit-quantity').value.trim()),
+        price: Number(document.getElementById('edit-price').value.trim()),
+        image: document.getElementById('edit-image').value.trim()
+    }
+    plants.splice(plants.indexOf(modifyPlant), 1, editedPlant);
+    resetPlantsGrid();
+    editForm.reset();
+    console.log(plants)
+
+    dialog.close();
+})
+
+resetPlantsGrid();
