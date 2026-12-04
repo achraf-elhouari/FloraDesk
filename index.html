@@ -7,57 +7,65 @@
         <script type="module" src="./src/main.js"></script>
         <title>FloraDesk</title>
     </head>
-    <body class="bg-gray-300 m-0 p-0">
-        <header class="bg-white p-6 flex flex-col md:flex-row justify-between items-center gap-3">
-            <div class="flex items-center gap-2">
-                <p class="bg-[#202A38] w-8 h-8 rounded-xl text-white flex justify-center items-center font-bold text-2xl">F</p>
-                <p class="text-2xl">FloraDesk</p>
+    <body class="bg-green-50 text-gray-800 m-0 p-0">
+        <header class="bg-white shadow-md p-6 grid grid-cols-1 md:grid-cols-2 items-center justify-items-center gap-3">
+            <div class="grid grid-cols-[auto_auto] items-center gap-2 md:justify-self-start">
+                <p class="bg-green-800 w-8 h-8 rounded-xl text-white grid place-items-center font-bold text-2xl">F</p>
+                <p class="text-2xl font-bold text-green-900">FloraDesk</p>
             </div>
-            <nav>
-                <ul class="flex justify-center items-center gap-3">
+            <nav class="md:justify-self-end">
+                <ul class="grid grid-cols-3 justify-items-center items-center gap-3">
                     <li><a href="#weather">Météo</a></li>
                     <li><a href="#inventory">Inventaire</a></li>
-                    <li><a href="#add-plant" class="bg-[#252F3E] text-white font-bold rounded-xl p-3">＋ Ajouter</a></li>
+                    <li><a href="#add-plant" class="bg-green-800 text-white font-bold hover:bg-green-700 rounded-xl p-3 whitespace-nowrap">＋ Ajouter</a></li>
                 </ul>
             </nav>
         </header>
-
-        <main class="m-6">
-            <h1 class="text-2xl mb-4">Gestion de la pépinière</h1>
-            <p class="text-[#202A38] mb-6">Suivez votre stock et la météo de la ferme.</p>
-
-            <section id="weather" class="bg-[#202A38] text-white p-3 rounded-xl">
+        <main class="m-3 md:m-6">
+            <h1 class="text-3xl font-bold text-green-900 mb-2">Gestion de la pépinière</h1>
+            <p class="text-green-900 mb-6">Suivez votre stock et la météo de la ferme.</p>
+            
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6">
+                <div class="bg-white p-6 rounded-2xl shadow-md border-l-4 border-green-600">
+                    <p>Références en stock</p>
+                    <p id="kpi-reference" class="font-bold text-3xl text-green-900">0</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md border-l-4 border-green-600">
+                    <p>Quantité totale</p>
+                    <p id="kpi-quantity" class="font-bold text-3xl text-green-900">0</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md border-l-4 border-green-600">
+                    <p>Valeur du stock</p>
+                    <p id="kpi-value" class="font-bold text-3xl text-green-900">0 DH</p>
+                </div>
+            </section>
+            <section id="weather" class="bg-green-900 text-white p-6 rounded-2xl shadow-md mt-6">
                 <h2 class="font-bold text-2xl">Météo de la ferme</h2>
+                <p class="text-green-100">Choisissez ou saisissez une ville.</p>
                 <form id="weather-form" class="grid grid-cols-1 md:grid-cols-[3fr_1fr] gap-3 mt-3">
                     <label for="city-input" class="md:col-span-2">Ville</label>
-                    <input type="text" id="city-input" placeholder="Ex. Agadir" class="bg-white text-[#202A38] rounded-xl h-10 px-4">
-                    <button type="submit" class="bg-white text-[#202A38] font-bold rounded-xl h-10 px-4">Rechercher</button>
+                    <input type="text" id="city-input" list="cities" required placeholder="Ex. Agadir" class="bg-white text-green-900 rounded-xl h-10 px-4">
+                    <button type="submit" class="bg-white text-green-900 font-bold rounded-xl h-10 px-4">Voir la météo</button>
+                    <datalist id="cities">
+                        <option value="Agadir"></option>
+                        <option value="Casablanca"></option>
+                        <option value="Marrakech"></option>
+                        <option value="Meknès"></option>
+                        <option value="Nador"></option>
+                        <option value="Rabat"></option>
+                        <option value="Safi"></option>
+                        <option value="Youssoufia"></option>
+                    </datalist>
                 </form>
                 <div id="weather-result" role="status" aria-live="polite" class="mt-3"></div>
             </section>
-
-            <section class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6">
-                <div class="bg-white p-3 rounded-xl">
-                    <p>Références en stock</p>
-                    <p id="kpi-reference" class="font-bold text-2xl">0</p>
-                </div>
-                <div class="bg-white p-3 rounded-xl">
-                    <p>Quantité totale</p>
-                    <p id="kpi-quantity" class="font-bold text-2xl">0</p>
-                </div>
-                <div class="bg-white p-3 rounded-xl">
-                    <p>Valeur du stock</p>
-                    <p id="kpi-value" class="font-bold text-2xl">0 DH</p>
-                </div>
-            </section>
-
             <section id="inventory" class="mt-6">
-                <h2 class="font-bold text-2xl text-[#202A38]">Inventaire</h2>
-                <div class="grid grid-cols-1 md:grid-cols-[3fr_2fr_2fr] gap-3 mt-3 bg-white p-3 rounded-xl">
+                <h2 class="font-bold text-2xl text-green-900">Inventaire</h2>
+                <div class="grid grid-cols-1 md:grid-cols-[3fr_2fr_2fr_1fr] gap-3 mt-3 bg-white p-6 rounded-2xl shadow-md">
                     <label for="search" class="md:col-start-1 md:row-start-1">Recherche</label>
-                    <input type="search" id="search" placeholder="Ex. Menthe" class="md:col-start-1 md:row-start-2 border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                    <input type="search" id="search" placeholder="Ex. Menthe" class="md:col-start-1 md:row-start-2 border-2 border-green-600 rounded-xl h-10 px-4">
                     <label for="category-filter" class="md:col-start-2 md:row-start-1">Catégorie</label>
-                    <select id="category-filter" class="md:col-start-2 md:row-start-2 border-2 border-[#8792A1] rounded-xl h-10 pl-4">
+                    <select id="category-filter" class="md:col-start-2 md:row-start-2 border-2 border-green-600 rounded-xl h-10 pl-4">
                         <option value="">Toutes les catégories</option>
                         <option value="Aromatique">Aromatique</option>
                         <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -66,7 +74,7 @@
                         <option value="Plante ornementale">Plante ornementale</option>
                     </select>
                     <label for="sort" class="md:col-start-3 md:row-start-1">Trier par</label>
-                    <select id="sort" class="md:col-start-3 md:row-start-2 border-2 border-[#8792A1] rounded-xl h-10 pl-4">
+                    <select id="sort" class="md:col-start-3 md:row-start-2 border-2 border-green-600 rounded-xl h-10 pl-4">
                         <option value="" selected>Choisissez Une option de tri</option>
                         <option value="name-asc">Nom (A-Z)</option>
                         <option value="name-desc">Nom (Z-A)</option>
@@ -75,27 +83,28 @@
                         <option value="quantity-asc">Quantité croissante</option>
                         <option value="quantity-desc">Quantité décroissante</option>
                     </select>
+                    <button type="button" id="reset-btn" class="md:col-start-4 md:row-start-2 bg-green-800 text-white font-bold hover:bg-green-700 rounded-xl h-10 px-4">Réinitialiser</button>
                 </div>
                 <p id="empty-list" class="hidden mt-4">Aucune plante trouvée.</p>
                 <div id="plant-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mt-4"></div>
             </section>
-            <section id="add-plant" class="bg-white p-3 rounded-xl mt-6">
-                <h2 class="font-bold text-2xl text-[#202A38]">Ajouter une plante</h2>
-                <p class="text-[#202A38] mb-4">Les champs marqués d’un * sont obligatoires.</p>
+            <section id="add-plant" class="bg-white p-6 rounded-2xl shadow-md mt-6">
+                <h2 class="font-bold text-2xl text-green-900">Ajouter une plante</h2>
+                <p class="text-green-900 mb-4">Les champs marqués d’un * sont obligatoires.</p>
                 <form id="plant-form" novalidate class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div class="flex flex-col gap-2">
+                    <div class="grid grid-cols-1 content-start gap-2">
                         <label for="name">Nom *</label>
-                        <input type="text" id="name" placeholder="Ex. Menthe Verte" aria-describedby="name-error" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                        <input type="text" id="name" placeholder="Ex. Menthe Verte" aria-describedby="name-error" class="border-2 border-green-600 rounded-xl h-10 px-4">
                         <p id="name-error" aria-live="polite" class="text-red-600"></p>
                     </div>
-                    <div class="flex flex-col gap-2">
+                    <div class="grid grid-cols-1 content-start gap-2">
                         <label for="scientific-name">Nom scientifique *</label>
-                        <input type="text" id="scientific-name" placeholder="Ex. Mentha spicata" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                        <input type="text" id="scientific-name" aria-describedby="scientific-name-error" placeholder="Ex. Mentha spicata" class="border-2 border-green-600 rounded-xl h-10 px-4">
                         <p id="scientific-name-error" aria-live="polite" class="text-red-600"></p>
                     </div>
-                    <div class="flex flex-col gap-2">
+                    <div class="grid grid-cols-1 content-start gap-2">
                         <label for="category">Catégorie *</label>
-                        <select id="category" aria-describedby="category-error" class="border-2 border-[#8792A1] rounded-xl h-10 pl-4">
+                        <select id="category" aria-describedby="category-error" class="border-2 border-green-600 rounded-xl h-10 pl-4">
                             <option value="" disabled selected>Choisissez une catégorie</option>
                             <option value="Aromatique">Aromatique</option>
                             <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -105,9 +114,9 @@
                         </select>
                         <p id="category-error" aria-live="polite" class="text-red-600"></p>
                     </div>
-                    <div class="flex flex-col gap-2">
+                    <div class="grid grid-cols-1 content-start gap-2">
                         <label for="exposition">Exposition *</label>
-                        <select id="exposition" aria-describedby="exposition-error" class="border-2 border-[#8792A1] rounded-xl h-10 pl-4">
+                        <select id="exposition" aria-describedby="exposition-error" class="border-2 border-green-600 rounded-xl h-10 pl-4">
                             <option value="" disabled selected>Choisissez une exposition</option>
                             <option value="Plein soleil">Plein soleil</option>
                             <option value="Mi-ombre">Mi-ombre</option>
@@ -116,42 +125,42 @@
                         </select>
                         <p id="exposition-error" aria-live="polite" class="text-red-600"></p>
                     </div>
-                    <div class="flex flex-col gap-2">
+                    <div class="grid grid-cols-1 content-start gap-2">
                         <label for="quantity">Quantité *</label>
-                        <input type="text" id="quantity" placeholder="Ex. 8" aria-describedby="quantity-error" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                        <input type="text" id="quantity" placeholder="Ex. 8" aria-describedby="quantity-error" class="border-2 border-green-600 rounded-xl h-10 px-4">
                         <p id="quantity-error" aria-live="polite" class="text-red-600"></p>
                     </div>
-                    <div class="flex flex-col gap-2">
+                    <div class="grid grid-cols-1 content-start gap-2">
                         <label for="price">Prix unitaire (DH) *</label>
-                        <input type="text" id="price" placeholder="Ex. 15" aria-describedby="price-error" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                        <input type="text" id="price" placeholder="Ex. 15" aria-describedby="price-error" class="border-2 border-green-600 rounded-xl h-10 px-4">
                         <p id="price-error" aria-live="polite" class="text-red-600"></p>
                     </div>
-                    <div class="flex flex-col gap-2 md:col-span-2">
+                    <div class="grid grid-cols-1 gap-2 md:col-span-2">
                         <label for="image">URL de l'image (facultatif)</label>
-                        <input type="text" id="image" placeholder="https://..." aria-describedby="image-error" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                        <input type="text" id="image" placeholder="https://..." aria-describedby="image-error" class="border-2 border-green-600 rounded-xl h-10 px-4">
                         <p id="image-error" aria-live="polite" class="text-red-600"></p>
                     </div>
-                    <button type="submit" id="submit-btn" class="bg-[#252F3E] text-white font-bold rounded-xl h-10 px-4 md:w-fit">＋ Ajouter la plante</button>
+                    <button type="submit" id="submit-btn" class="bg-green-800 text-white font-bold hover:bg-green-700 rounded-xl h-10 px-4 md:col-span-2 md:w-fit">＋ Ajouter la plante</button>
                 </form>
             </section>
         </main>
         <dialog id="edit-dialog" aria-labelledby="edit-title" class="m-auto w-11/12 md:w-1/2 bg-white p-3 rounded-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm">
-            <h2 id="edit-title" class="font-bold text-2xl text-[#202A38] mb-4">Modifier la plante</h2>
+            <h2 id="edit-title" class="font-bold text-2xl text-green-900 mb-4">Modifier la plante</h2>
 
             <form id="edit-form" novalidate class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div class="flex flex-col gap-2">
+                <div class="grid grid-cols-1 content-start gap-2">
                     <label for="edit-name">Nom *</label>
-                    <input type="text" id="edit-name" aria-describedby="edit-name-error" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                    <input type="text" id="edit-name" aria-describedby="edit-name-error" class="border-2 border-green-600 rounded-xl h-10 px-4">
                     <p id="edit-name-error" aria-live="polite" class="text-red-600"></p>
                 </div>
-                <div class="flex flex-col gap-2">
+                <div class="grid grid-cols-1 content-start gap-2">
                     <label for="edit-scientific-name">Nom scientifique *</label>
-                    <input type="text" id="edit-scientific-name" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                    <input type="text" id="edit-scientific-name" aria-describedby="edit-scientific-name-error" class="border-2 border-green-600 rounded-xl h-10 px-4">
                     <p id="edit-scientific-name-error" aria-live="polite" class="text-red-600"></p>
                 </div>
-                <div class="flex flex-col gap-2">
+                <div class="grid grid-cols-1 content-start gap-2">
                     <label for="edit-category">Catégorie *</label>
-                    <select id="edit-category" aria-describedby="edit-category-error" class="border-2 border-[#8792A1] rounded-xl h-10 pl-4">
+                    <select id="edit-category" aria-describedby="edit-category-error" class="border-2 border-green-600 rounded-xl h-10 pl-4">
                         <option value="Aromatique">Aromatique</option>
                         <option value="Plante d'intérieur">Plante d'intérieur</option>
                         <option value="Arbre fruitier">Arbre fruitier</option>
@@ -160,9 +169,9 @@
                     </select>
                     <p id="edit-category-error" aria-live="polite" class="text-red-600"></p>
                 </div>
-                <div class="flex flex-col gap-2">
+                <div class="grid grid-cols-1 content-start gap-2">
                     <label for="edit-exposition">Exposition *</label>
-                    <select id="edit-exposition" aria-describedby="edit-exposition-error" class="border-2 border-[#8792A1] rounded-xl h-10 pl-4">
+                    <select id="edit-exposition" aria-describedby="edit-exposition-error" class="border-2 border-green-600 rounded-xl h-10 pl-4">
                         <option value="Plein soleil">Plein soleil</option>
                         <option value="Mi-ombre">Mi-ombre</option>
                         <option value="Lumière indirecte">Lumière indirecte</option>
@@ -170,26 +179,26 @@
                     </select>
                     <p id="edit-exposition-error" aria-live="polite" class="text-red-600"></p>
                 </div>
-                <div class="flex flex-col gap-2">
+                <div class="grid grid-cols-1 content-start gap-2">
                     <label for="edit-quantity">Quantité *</label>
-                    <input type="text" id="edit-quantity" aria-describedby="edit-quantity-error" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                    <input type="text" id="edit-quantity" aria-describedby="edit-quantity-error" class="border-2 border-green-600 rounded-xl h-10 px-4">
                     <p id="edit-quantity-error" aria-live="polite" class="text-red-600"></p>
                 </div>
-                <div class="flex flex-col gap-2">
+                <div class="grid grid-cols-1 content-start gap-2">
                     <label for="edit-price">Prix unitaire (DH) *</label>
-                    <input type="text" id="edit-price" aria-describedby="edit-price-error" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                    <input type="text" id="edit-price" aria-describedby="edit-price-error" class="border-2 border-green-600 rounded-xl h-10 px-4">
                     <p id="edit-price-error" aria-live="polite" class="text-red-600"></p>
                 </div>
-                <div class="flex flex-col gap-2 md:col-span-2">
+                <div class="grid grid-cols-1 gap-2 md:col-span-2">
                     <label for="edit-image">URL de l'image (facultatif)</label>
-                    <input type="text" id="edit-image" aria-describedby="edit-image-error" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                    <input type="text" id="edit-image" aria-describedby="edit-image-error" class="border-2 border-green-600 rounded-xl h-10 px-4">
                     <p id="edit-image-error" aria-live="polite" class="text-red-600"></p>
                 </div>
-                <button type="submit" data-action="edit" class="bg-[#252F3E] text-white font-bold rounded-xl h-10 px-4">Enregistrer</button>
-                <button type="button" data-action="cancel" id="edit-cancel" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">Annuler</button>
+                <button type="submit" data-action="edit" class="bg-green-800 text-white font-bold hover:bg-green-700 rounded-xl h-10 px-4">Enregistrer</button>
+                <button type="button" data-action="cancel" id="edit-cancel" class="border-2 border-green-600 rounded-xl h-10 px-4">Annuler</button>
             </form>
         </dialog>
-        <footer class="bg-white p-6 flex justify-center">
+        <footer class="bg-green-900 text-white p-6 mt-6 grid grid-cols-1 text-center">
             <p>FloraDesk. YouCode</p>
         </footer>
     </body>

@@ -1,5 +1,5 @@
 import { plants, errorFetch, getLocation, getWeather } from "./api.js";
-import { renderPlants } from "./ui.js";
+import { renderPlants, renderWeather } from "./ui.js";
 import { getKpis, getFilteredPlants } from "./data.js";
 import { formValidator } from "./validator.js";
 
@@ -21,17 +21,23 @@ const categoryFilter = document.getElementById('category-filter');
 const sortSelect = document.getElementById('sort');
 const weatherForm = document.getElementById('weather-form');
 const cityInput = document.getElementById('city-input');
+const weatherText = document.getElementById('weather-result');
+const resetButton = document.getElementById('reset-btn');
 let modifyPlant = null;
 
 console.log(plants);
 
 weatherForm.addEventListener('submit', async function (event){
     event.preventDefault();
+    try {
         const coordinates = await getLocation(cityInput.value.trim());
         const weather = await getWeather(coordinates.latitude, coordinates.longitude);
-        console.log(coordinates);
-        console.log(weather);
-        
+        renderWeather(coordinates.name, weather);
+    }
+    catch (error){
+        weatherText.textContent = error.message;
+    }
+    
 })
 
 
@@ -53,6 +59,12 @@ function resetPlantsGrid(){
 searchInput.addEventListener('input', resetPlantsGrid);
 categoryFilter.addEventListener('change', resetPlantsGrid);
 sortSelect.addEventListener('change', resetPlantsGrid);
+resetButton.addEventListener('click', () => {
+    searchInput.value = '';
+    categoryFilter.value = '';
+    sortSelect.value = '';
+    resetPlantsGrid();
+});
 
 plantform.addEventListener('submit', function (event){
     event.preventDefault();
