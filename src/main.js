@@ -2,6 +2,7 @@ import { plants, errorFetch } from "./api.js";
 import { renderPlants } from "./ui.js";
 import { getKpis } from "./data.js";
 import { formValidator } from "./validator.js";
+import { getFilteredPlants } from "./data.js";
 
 const emptylist = document.getElementById('empty-list');
 const plantList = document.getElementById('plant-list');
@@ -16,6 +17,9 @@ const imageInput = document.getElementById('image');
 const dialog = document.getElementById('edit-dialog');
 const editForm = document.getElementById('edit-form');
 const cancelForm = document.getElementById('edit-cancel');
+const searchInput = document.getElementById('search');
+const categoryFilter = document.getElementById('category-filter');
+const sortSelect = document.getElementById('sort');
 let modifyPlant = null;
 
 console.log(plants);
@@ -25,9 +29,23 @@ if (errorFetch){
 }
 
 function resetPlantsGrid(){
-    renderPlants(plants);
+    const filteredPlants = getFilteredPlants(plants, searchInput, categoryFilter, sortSelect);
+    renderPlants(filteredPlants);
     getKpis(plants);
+
+    if (filteredPlants.length <= 0){
+        emptylist.textContent = 'Auncune plante trouvee.';
+        emptylist.classList.remove('hidden');
+    }
+    else {
+        emptylist.textContent = '';
+        emptylist.classList.add('hidden');
+    }
 }
+
+searchInput.addEventListener('input', resetPlantsGrid);
+categoryFilter.addEventListener('click', resetPlantsGrid);
+sortSelect.addEventListener('click', resetPlantsGrid);
 
 plantform.addEventListener('submit', function (event){
     event.preventDefault();
