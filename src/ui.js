@@ -9,6 +9,7 @@ function createElement(balise, text, className) {
 
 function createButton(text, dataAction, dataId, className){
     const button = document.createElement('button');
+    button.type = 'button';
     button.textContent = text;
     button.dataset.action = dataAction;
     button.dataset.id = dataId;
@@ -26,9 +27,9 @@ function createPlantCard(plant) {
 
     const title = createElement("h3", plant.name, "font-bold text-xl text-[#202A38]");
     const scientificName = createElement("p", plant.scientificName, "italic text-[#8792A1]");
-    const details = createElement("p", `${plant.category} - ${plant.exposition}`);
-    const price = createElement("p", `${plant.price} DH`, "font-bold");
-    const quantity = createElement("p", `Stock : ${plant.quantity}`);
+    const details = createElement("p", `${plant.category} - ${plant.exposition}`, "");
+    const price = createElement("p", `${plant.price} DH`, "font-bold", "");
+    const quantity = createElement("p", `Stock : ${plant.quantity}`, "");
 
     card.append(image, title, scientificName, details, price, quantity);
 
