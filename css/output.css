@@ -177,6 +177,9 @@
   .m-6 {
     margin: calc(var(--spacing) * 6);
   }
+  .m-auto {
+    margin: auto;
+  }
   .mt-3 {
     margin-top: calc(var(--spacing) * 3);
   }
@@ -218,6 +221,12 @@
   }
   .w-8 {
     width: calc(var(--spacing) * 8);
+  }
+  .w-11 {
+    width: calc(var(--spacing) * 11);
+  }
+  .w-11\/12 {
+    width: calc(11 / 12 * 100%);
   }
   .w-full {
     width: 100%;
@@ -348,6 +357,9 @@
     }
     .md\:row-start-2 {
       grid-row-start: 2;
+    }
+    .md\:w-1\/2 {
+      width: calc(1 / 2 * 100%);
     }
     .md\:w-fit {
       width: fit-content;

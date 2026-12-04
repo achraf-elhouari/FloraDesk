@@ -90,6 +90,7 @@
                     <div class="flex flex-col gap-2">
                         <label for="scientific-name">Nom scientifique</label>
                         <input type="text" id="scientific-name" placeholder="Ex. Mentha spicata" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                        <p id="scientific-name-error" aria-live="polite" class="text-red-600"></p>
                     </div>
                     <div class="flex flex-col gap-2">
                         <label for="category">Catégorie *</label>
@@ -133,7 +134,59 @@
                 </form>
             </section>
         </main>
+        <dialog id="edit-dialog" aria-labelledby="edit-title" class="m-auto w-11/12 md:w-1/2 bg-white p-3 rounded-xl">
+            <h2 id="edit-title" class="font-bold text-2xl text-[#202A38] mb-4">Modifier la plante</h2>
 
+            <form id="edit-form" novalidate class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="flex flex-col gap-2">
+                    <label for="edit-name">Nom *</label>
+                    <input type="text" id="edit-name" aria-describedby="edit-name-error" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                    <p id="edit-name-error" aria-live="polite" class="text-red-600"></p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="edit-scientific-name">Nom scientifique</label>
+                    <input type="text" id="edit-scientific-name" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="edit-category">Catégorie *</label>
+                    <select id="edit-category" aria-describedby="edit-category-error" class="border-2 border-[#8792A1] rounded-xl h-10 pl-4">
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+                    <p id="edit-category-error" aria-live="polite" class="text-red-600"></p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="edit-exposition">Exposition *</label>
+                    <select id="edit-exposition" aria-describedby="edit-exposition-error" class="border-2 border-[#8792A1] rounded-xl h-10 pl-4">
+                        <option value="Plein soleil">Plein soleil</option>
+                        <option value="Mi-ombre">Mi-ombre</option>
+                        <option value="Lumière indirecte">Lumière indirecte</option>
+                        <option value="Ombre">Ombre</option>
+                    </select>
+                    <p id="edit-exposition-error" aria-live="polite" class="text-red-600"></p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="edit-quantity">Quantité *</label>
+                    <input type="text" id="edit-quantity" aria-describedby="edit-quantity-error" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                    <p id="edit-quantity-error" aria-live="polite" class="text-red-600"></p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="edit-price">Prix unitaire (DH) *</label>
+                    <input type="text" id="edit-price" aria-describedby="edit-price-error" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                    <p id="edit-price-error" aria-live="polite" class="text-red-600"></p>
+                </div>
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <label for="edit-image">URL de l'image (facultatif)</label>
+                    <input type="text" id="edit-image" aria-describedby="edit-image-error" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">
+                    <p id="edit-image-error" aria-live="polite" class="text-red-600"></p>
+                </div>
+                <button type="submit" class="bg-[#252F3E] text-white font-bold rounded-xl h-10 px-4">Enregistrer</button>
+                <button type="button" id="edit-cancel" class="border-2 border-[#8792A1] rounded-xl h-10 px-4">Annuler</button>
+            </form>
+        </dialog>
         <footer class="bg-white p-6 flex justify-center">
             <p>FloraDesk 2026</p>
         </footer>
