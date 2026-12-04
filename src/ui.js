@@ -22,7 +22,7 @@ function createPlantCard(plant) {
     const card = createElement("article", "", "bg-white p-3 rounded-xl flex flex-col gap-2");
 
     const image = document.createElement("img", "", 'w-full h-40 object-cover rounded-xl');
-    image.src = plant.image;
+    image.src = plant.image || 'assets/plant.png';
     image.alt = plant.name;
 
     const title = createElement("h3", plant.name, "font-bold text-xl text-[#202A38]");
